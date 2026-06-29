@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notion - Fatemeh Masoomian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>نوار کناری</h1>
+
+        <div class="search-wrapper">
+          <input type="text" id="search-input" placeholder="جستجو..." autocomplete="off" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+
+        <div class="header-buttons">
+          <button id="btn-new-note">+ یادداشت جدید</button>
+          <button id="btn-new-folder">+ پوشه جدید</button>
+        </div>
+
+        <div class="sidebar-tools">
+          <select id="sort-select">
+            <option value="updated-desc">مرتب‌سازی: جدیدترین ویرایش</option>
+            <option value="created-desc">مرتب‌سازی: جدیدترین ایجاد</option>
+            <option value="title-asc">مرتب‌سازی: عنوان (الف-ی)</option>
+            <option value="title-desc">مرتب‌سازی: عنوان (ی-الف)</option>
+          </select>
+
+          <button id="toggle-theme-btn">🌙 حالت تاریک</button>
+        </div>
+
+        <div class="json-tools">
+          <button id="export-json-btn">خروجی JSON</button>
+          <button id="import-json-btn">ورود JSON</button>
+          <input type="file" id="json-file-input" accept=".json" hidden />
+        </div>
+      </div>
+
+      <div class="sidebar-content">
+        <section class="pinned-section">
+          <h3>📌 پین شده</h3>
+          <ul id="pinned-list"></ul>
+        </section>
+
+        <section class="folders-section">
+          <h3>📁 پوشه‌ها</h3>
+          <ul id="folders-list"></ul>
+        </section>
+
+        <section class="notes-section">
+          <h3>📝 یادداشت‌ها</h3>
+          <ul id="notes-list"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <main class="editor-area">
+      <div id="empty-state" class="empty-state hidden">
+        <h2>یک یادداشت انتخاب کنید یا یک یادداشت جدید بسازید</h2>
+      </div>
+
+      <div id="editor-content" class="editor-content hidden">
+        <input type="text" id="note-title" placeholder="عنوان یادداشت" autocomplete="off" />
+
+        <div class="editor-top-row">
+          <div class="editor-meta">
+            <label for="folder-select">پوشه:</label>
+            <select id="folder-select">
+              <option value="">بدون پوشه</option>
+            </select>
+          </div>
+
+          <div class="note-actions">
+            <button id="pin-note-btn">📌 پین</button>
+            <button id="delete-note-btn" class="danger-btn">🗑 حذف یادداشت</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="bold-btn" type="button" title="Bold"><b>B</b></button>
+          <button id="italic-btn" type="button" title="Italic"><i>I</i></button>
+          <button id="underline-btn" type="button" title="Underline"><u>U</u></button>
+          <button id="ul-btn" type="button" title="Unordered List">• لیست</button>
+          <button id="ol-btn" type="button" title="Ordered List">1. لیست</button>
+
+          <select id="color-picker" title="Text Color">
+            <option value="">رنگ متن</option>
+            <option value="black">مشکی</option>
+            <option value="#e74c3c">قرمز</option>
+            <option value="#3498db">آبی</option>
+            <option value="#2ecc71">سبز</option>
+            <option value="#9b59b6">بنفش</option>
+            <option value="#f39c12">نارنجی</option>
+          </select>
+          
+          <button id="parse-md-btn" type="button" style="background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;">✨ اعمال مارک‌داون</button>
+        </div>
+
+        <div
+          id="note-content"
+          class="note-content"
+          contenteditable="true"
+          data-placeholder="محتوای یادداشت را اینجا بنویسید (از مارک‌داون پشتیبانی می‌شود)..."
+        ></div>
+
+        <div id="preview-section" class="preview-box hidden">
+          <h3> پیش‌نمایش مارک‌داون</h3>
+          <div id="markdown-preview" class="markdown-preview"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
